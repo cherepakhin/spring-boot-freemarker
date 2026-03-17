@@ -8,15 +8,20 @@ import org.springframework.web.servlet.ModelAndView;
 import ru.perm.v.freemarker.entity.Employee;
 
 import java.util.Optional;
+import java.util.logging.Logger;
 
+import static java.lang.String.format;
 import static ru.perm.v.freemarker.db.DataBase.employees;
 
 @Controller
 @RequestMapping("/employee")
 public class EmployeeController {
 
+	Logger logger = Logger.getLogger(this.getClass().getName());
+
 	@GetMapping("/{n}")
 	public ModelAndView welcome(@PathVariable Long n) {
+		logger.info(format("Get Employee n = %s", n));
 		ModelAndView mv = new ModelAndView();
 		// Placeholders, later used in template file
 		Optional<Employee> foundEmpl = employees.stream().filter(e -> e.getN().equals(n)).findFirst();

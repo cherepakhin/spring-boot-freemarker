@@ -11,7 +11,7 @@ public class DataBase {
 	public static Employee empl2= new Employee(2L, "Василий", "Пермь");
 	public static Employee empl3= new Employee(3L, "Employee 3", "Location Employee 3");
 
-	public static List<Employee> employees = Arrays.asList(empl1, empl2);
+	public static List<Employee> employees = Arrays.asList(empl1, empl2, empl3);
 
 	public static Team team1 = new Team(1L, "Team 1", employees);
 	public static Team team2 = new Team(2L, "Team 2", List.of(empl3));
