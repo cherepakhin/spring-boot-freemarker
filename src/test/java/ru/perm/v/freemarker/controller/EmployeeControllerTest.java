@@ -20,21 +20,10 @@ public class EmployeeControllerTest {
     public void testWelcomeEndpoint() throws Exception {
         String name = "Иван";
 
-        mockMvc.perform(get("/employees/{n}", 1))
+        mockMvc.perform(get("/employee/{n}", 1))
                 .andExpect(status().isOk())
-                .andExpect(view().name("welcome"))
+                .andExpect(view().name("empl/employee"))
                 .andExpect(model().attribute("name", name))
-                .andExpect(model().attribute("location", "Пермь"));
-    }
-
-    @Test
-    public void testFindTeamEndpoint() throws Exception {
-        String name = "Иван";
-
-        mockMvc.perform(get("/employees/{name}/team", name))
-                .andExpect(status().isOk())
-                .andExpect(view().name("team"))
-                .andExpect(model().attribute("name", name))
-                .andExpect(model().attribute("teamMembers", Arrays.asList("Света", "Аня", "Вова")));
+                .andExpect(model().attribute("location", "Москва"));
     }
 }

@@ -7,9 +7,9 @@ import java.util.Arrays;
 import java.util.List;
 
 public class DataBase {
-	public static Employee empl1= new Employee(1L, "Иван", "Пермь");
-	public static Employee empl2= new Employee(2L, "Василий", "Москва");
-	public static Employee empl3= new Employee(3L, "Empl 3", "Paris");
+	public static Employee empl1= new Employee(1L, "Иван", "Москва");
+	public static Employee empl2= new Employee(2L, "Василий", "Пермь");
+	public static Employee empl3= new Employee(3L, "Employee 3", "Location Employee 3");
 
 	public static List<Employee> employees = Arrays.asList(empl1, empl2);
 

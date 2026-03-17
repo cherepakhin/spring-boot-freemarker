@@ -43,6 +43,6 @@ export JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64
 
 Использован org.springframework.boot:spring-boot-starter-freemarker
 
-В [team.ftlh](src/main/resources/templates/team.ftlh) демонстрация списка.
+В [team.ftlh](src/main/resources/templates/team/team.ftlh) демонстрация списка.
 
 ![team](doc/team.png)
