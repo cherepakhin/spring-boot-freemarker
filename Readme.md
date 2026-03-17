@@ -1,4 +1,6 @@
-# Spring Boot MVC, Freemarker
+# Примитивный проект со Spring Boot MVC, Freemarker    
+
+Основная цель изучение работы связки Spring Boot MVC и Freemarker.
 
 ````shell
 echo $JAVA_HOME
@@ -15,11 +17,11 @@ mvn spring-boot:run
 export JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64
 ````
 
-[http://127.0.0.1:8080/employees/aaa/](http://127.0.0.1:8080/employees/aaa/)
+[http://127.0.0.1:8080/employees/1](http://127.0.0.1:8080/employees/1)
 
 ![empl](doc/empl.png)
 
-[http://127.0.0.1:8080/employees/aaa/team](http://127.0.0.1:8080/employees/aaa/team)
+[http://127.0.0.1:8080/employees/team/1](http://127.0.0.1:8080/employees/team/1)
 
 ![team](doc/team.png)
 

@@ -4,18 +4,20 @@
 <title>Team members</title>
 </head>
 <body>
-
-	<h3>Dear ${name},</h3>
-	
-	<p>You are assigned to work with the following team members:</p>
+    <p>Team : n= ${team.n}, name = ${team.name}</p>
+	<p>Team members:</p>
 	<ol>
 		<#list teamMembers as teamMember>
-		
-			<li>${teamMember}</li>
-			
+			<li>${teamMember.name}</li>
 		</#list>
-		
-	</ol>	
-	
+	</ol>
+
+	<p>Team members from <b>OBJECT</b> team:</p>
+	<ol>
+		<#list team.members as teamMember>
+			<li>${teamMember.name}</li>
+		</#list>
+	</ol>
+
 </body>
 </html>
