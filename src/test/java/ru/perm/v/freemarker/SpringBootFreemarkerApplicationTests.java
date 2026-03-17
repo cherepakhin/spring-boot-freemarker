@@ -1,4 +1,4 @@
-package org.websparrow;
+package ru.perm.v.freemarker;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

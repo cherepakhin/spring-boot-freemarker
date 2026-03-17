@@ -1,4 +1,4 @@
-package org.websparrow.controller;
+package ru.perm.v.freemarker.entity;
 
 import java.util.ArrayList;
 import java.util.List;

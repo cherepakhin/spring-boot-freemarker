@@ -1,4 +1,4 @@
-package org.websparrow.controller;
+package ru.perm.v.freemarker.controller;
 
 // Source - https://stackoverflow.com/a/51264605
 // Posted by Alexey, modified by community. See post 'Timeline' for change history

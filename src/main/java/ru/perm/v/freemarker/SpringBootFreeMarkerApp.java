@@ -1,4 +1,4 @@
-package org.websparrow;
+package ru.perm.v.freemarker;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
