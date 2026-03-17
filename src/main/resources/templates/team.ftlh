@@ -17,6 +17,8 @@
 		<#list team.members as teamMember>
 			<li><a href="/employee/${teamMember.n}">${teamMember.name}</a></li>
 		</#list>
+		<br/>
+		<a href="javascript:history.back()">Go Back</a>
 	</ol>
 
 </body>

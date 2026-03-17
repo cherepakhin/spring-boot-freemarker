@@ -25,11 +25,11 @@ public class EmployeeController {
 			mv.addObject("name", empl.getName());
 			mv.addObject("location", empl.getLocation());
 			// Template file name
-			mv.setViewName("welcome"); // resource/template/welcome.ftlh
+			mv.setViewName("empl/employee"); // resource/template/employee.ftlh
 			return mv; // return ModelAndView, view = "welcome" , но можно и просто return "welcome";
 		} else {
 			mv.addObject("n", n);
-			mv.setViewName("welcome_not_found");
+			mv.setViewName("empl/employee_not_found");
 			return mv;
 		}
 	}
