@@ -18,12 +18,11 @@ public class EmployeeControllerTest {
 
     @Test
     public void testWelcomeEndpoint() throws Exception {
-        String name = "Иван";
-
         mockMvc.perform(get("/employee/{n}", 1))
                 .andExpect(status().isOk())
                 .andExpect(view().name("empl/employee"))
-                .andExpect(model().attribute("name", name))
+                .andExpect(model().attribute("name", "Иван"))
                 .andExpect(model().attribute("location", "Москва"));
     }
+
 }

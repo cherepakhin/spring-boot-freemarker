@@ -8,6 +8,5 @@
 	<p>Location: ${location}</p>
 	<br/>
 	<a href="javascript:history.back()">Go Back</a>
-
 </body>
 </html>

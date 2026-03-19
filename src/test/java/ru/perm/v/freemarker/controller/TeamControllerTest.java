@@ -27,6 +27,18 @@ public class TeamControllerTest {
 	}
 
 	@Test
+	public void testFindTeam_NonExistingId_ShouldStillReturnTeamViewButWithEmptyModel() throws Exception {
+		Long nonExistingId = 999L;
+
+		mockMvc.perform(get("/team/{n}", nonExistingId))
+				.andExpect(status().isOk())
+				.andExpect(view().name("team/team_not_found"))
+				.andExpect(model().attributeDoesNotExist("team"))
+				.andExpect(model().attributeDoesNotExist("teamMembers"));
+	}
+
+
+	@Test
 	public void getByNotExistId() throws Exception {
 		Long nonExistingId = 999L;
 
@@ -36,5 +48,32 @@ public class TeamControllerTest {
 				.andExpect(model().attributeExists("n"))
 				.andExpect(model().attribute("n", nonExistingId)
 				);
+	}
+
+	@Test
+	public void testFindTeam_ExistingId_ShouldRenderTeamTemplateWithCorrectContent() throws Exception {
+		Long existingId = 1L; // Должна существовать в DataBase.teams
+
+		mockMvc.perform(get("/team/{n}", existingId))
+				.andExpect(status().isOk())
+				.andExpect(view().name("team/team"))
+				.andExpect(model().attributeExists("team", "teamMembers"))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Team : n= 1, name = Team 1")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("<li>Employee 3</li>")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("<a href=\"/employee/3\">Employee 3</a>")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Go Back")));
+	}
+
+	@Test
+	public void testFindTeam_NonExistingId_ShouldReturnTeamViewWithoutModel() throws Exception {
+		Long nonExistingId = 999L;
+
+		mockMvc.perform(get("/team/{n}", nonExistingId))
+				.andExpect(status().isOk())
+				.andExpect(view().name("team/team_not_found"))
+				.andExpect(model().attributeDoesNotExist("team"))
+				.andExpect(model().attributeDoesNotExist("teamMembers"))
+				.andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Not found Team with n=11"))))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Go Back")));
 	}
 }

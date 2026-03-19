@@ -11,7 +11,6 @@
 			<li>${teamMember.name}</li>
 		</#list>
 	</ol>
-
 	<p>Team members from <b>OBJECT</b> team:</p>
 	<ol>
 		<#list team.members as teamMember>
