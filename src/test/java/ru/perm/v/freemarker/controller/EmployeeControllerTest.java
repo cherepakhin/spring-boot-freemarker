@@ -25,4 +25,16 @@ public class EmployeeControllerTest {
                 .andExpect(model().attribute("location", "Москва"));
     }
 
+	@Test
+	public void getByNotExistId() throws Exception {
+		Long nonExistingId = 999L;
+
+		mockMvc.perform(get("/employee/{n}", nonExistingId))
+				.andExpect(status().isOk())
+				.andExpect(view().name("empl/employee_not_found"))
+				.andExpect(model().attributeExists("n"))
+				.andExpect(model().attribute("n", nonExistingId)
+				);
+	}
+
 }
