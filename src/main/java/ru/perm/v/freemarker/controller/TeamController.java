@@ -1,12 +1,11 @@
 package ru.perm.v.freemarker.controller;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import ru.perm.v.freemarker.entity.Team;
 
+import java.util.ArrayList;
 import java.util.Optional;
 import java.util.logging.Logger;
 
@@ -19,6 +18,13 @@ import static ru.perm.v.freemarker.db.DataBase.teams;
 public class TeamController {
 
 	Logger logger = Logger.getLogger(this.getClass().getName());
+
+	@GetMapping("/add_team")
+	public ModelAndView formAddTeam() {
+		ModelAndView mv = new ModelAndView();
+		mv.setViewName("team/add_team");
+		return mv;
+	}
 
 	@GetMapping("/{n}")
 	public ModelAndView findTeam(@PathVariable String n) {
@@ -41,5 +47,17 @@ public class TeamController {
 			mv.setViewName("team/team_not_found");
 			return mv;
 		}
+	}
+
+	@PostMapping("/add_team")
+	public String addTeam(@RequestParam String teamName) {
+		logger.info(format("Add team name: %s", teamName));
+		Long newN = Long.valueOf(teams.size() + 1);
+		logger.info(format("newN: %s", newN));
+		Team newTeam = new Team();
+		newTeam.setN(newN);
+		newTeam.setName(teamName);
+		teams.add(newTeam);
+		return "redirect:/";
 	}
 }

@@ -13,5 +13,6 @@
 	</ol>
 
     <p><a href="/team/1">Посмотреть команду 1</a></p>
+    <p><a href="/team/add_team">Добавить команду</a></p>
 </body>
 </html>
