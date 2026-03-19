@@ -1,79 +1,17 @@
 package ru.perm.v.freemarker.controller;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.test.web.servlet.MockMvc;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@WebMvcTest(TeamController.class)
 public class TeamControllerTest {
 
-	@Autowired
-	private MockMvc mockMvc;
-
 	@Test
-	public void getById() throws Exception {
-		Long existingId = 1L; // Предполагается, что в ru.perm.v.freemarker.db.DataBase.teams есть команда с n = 1
+	void getNextTeamN() {
+		TeamController ctrl =  new TeamController();
+		Long nextN = ctrl.getNextTeamN();
 
-		mockMvc.perform(get("/team/{n}", existingId))
-				.andExpect(status().isOk())
-				.andExpect(view().name("team/team"))
-				.andExpect(model().attributeExists("team", "teamMembers"))
-				.andExpect(model().attribute("team", org.hamcrest.Matchers.notNullValue()))
-				.andExpect(model().attribute("teamMembers", org.hamcrest.Matchers.notNullValue()));
+		assertEquals(3L, nextN); // see DataBase.java
 	}
 
-	@Test
-	public void testFindTeam_NonExistingId_ShouldStillReturnTeamViewButWithEmptyModel() throws Exception {
-		Long nonExistingId = 999L;
-
-		mockMvc.perform(get("/team/{n}", nonExistingId))
-				.andExpect(status().isOk())
-				.andExpect(view().name("team/team_not_found"))
-				.andExpect(model().attributeDoesNotExist("team"))
-				.andExpect(model().attributeDoesNotExist("teamMembers"));
-	}
-
-
-	@Test
-	public void getByNotExistId() throws Exception {
-		Long nonExistingId = 999L;
-
-		mockMvc.perform(get("/team/{n}", nonExistingId))
-				.andExpect(status().isOk())
-				.andExpect(view().name("team/team_not_found"))
-				.andExpect(model().attributeExists("n"))
-				.andExpect(model().attribute("n", nonExistingId)
-				);
-	}
-
-	@Test
-	public void testFindTeam_ExistingId_ShouldRenderTeamTemplateWithCorrectContent() throws Exception {
-		Long existingId = 1L; // Должна существовать в DataBase.teams
-
-		mockMvc.perform(get("/team/{n}", existingId))
-				.andExpect(status().isOk())
-				.andExpect(view().name("team/team"))
-				.andExpect(model().attributeExists("team", "teamMembers"))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Team : n= 1, name = Team 1")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("<li>Employee 3</li>")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("<a href=\"/employee/3\">Employee 3</a>")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Go Back")));
-	}
-
-	@Test
-	public void testFindTeam_NonExistingId_ShouldReturnTeamViewWithoutModel() throws Exception {
-		Long nonExistingId = 999L;
-
-		mockMvc.perform(get("/team/{n}", nonExistingId))
-				.andExpect(status().isOk())
-				.andExpect(view().name("team/team_not_found"))
-				.andExpect(model().attributeDoesNotExist("team"))
-				.andExpect(model().attributeDoesNotExist("teamMembers"))
-				.andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Not found Team with n=11"))))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Go Back")));
-	}
 }

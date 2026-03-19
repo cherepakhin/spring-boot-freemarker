@@ -52,12 +52,17 @@ public class TeamController {
 	@PostMapping("/add_team")
 	public String addTeam(@RequestParam String teamName) {
 		logger.info(format("Add team name: %s", teamName));
-		Long newN = Long.valueOf(teams.size() + 1);
+		Long newN = getNextTeamN();
 		logger.info(format("newN: %s", newN));
 		Team newTeam = new Team();
 		newTeam.setN(newN);
 		newTeam.setName(teamName);
 		teams.add(newTeam);
 		return "redirect:/";
+	}
+
+	public Long getNextTeamN() {
+		Long n = teams.stream().mapToLong(t -> t.getN()).max().orElse(0L);
+		return n + 1;
 	}
 }

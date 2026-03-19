@@ -47,7 +47,7 @@
     <h2>Создать новую команду</h2>
     <form action="/team/add_team" method="post">
         <label for="name">Название команды:</label>
-        <input type="text" id="name" name="name" placeholder="Введите название" required>
+        <input type="text" id="name" name="teamName" placeholder="Введите название" required>
 
         <input type="submit" value="Добавить команду">
     </form>
