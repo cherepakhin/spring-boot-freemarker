@@ -4,7 +4,7 @@
 <title>Team members</title>
 </head>
 <body>
-    <p>Team : n= ${team.n}, name = ${team.name}</p>
+    <p>Team: n=${team.n}, name=${team.name}</p>
 	<p>Team members:</p>
 	<ol>
 		<#list teamMembers as teamMember>

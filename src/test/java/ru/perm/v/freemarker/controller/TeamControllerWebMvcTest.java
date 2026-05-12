@@ -53,15 +53,15 @@ public class TeamControllerWebMvcTest {
 
 	@Test
 	public void testFindTeam_ExistingId_ShouldRenderTeamTemplateWithCorrectContent() throws Exception {
-		Long existingId = 1L; // Должна существовать в DataBase.teams
+		Long existingTeamId = 2L; // Должна существовать team id=1 в DataBase.teams
 
-		mockMvc.perform(get("/team/{n}", existingId))
+		mockMvc.perform(get("/team/{n}", existingTeamId))
 				.andExpect(status().isOk())
 				.andExpect(view().name("team/team"))
 				.andExpect(model().attributeExists("team", "teamMembers"))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Team : n= 1, name = Team 1")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Team: n=2, name=Team 2")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("<li>Employee 3</li>")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("<a href=\"/employee/3\">Employee 3</a>")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("<a href=\"/employee/id/3\">Employee 3</a>")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Go Back")));
 	}
 
