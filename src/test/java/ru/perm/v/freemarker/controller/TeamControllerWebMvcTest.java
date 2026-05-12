@@ -61,7 +61,7 @@ public class TeamControllerWebMvcTest {
 				.andExpect(model().attributeExists("team", "teamMembers"))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Team: n=2, name=Team 2")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("<li>Employee 3</li>")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("<a href=\"/employee/id/3\">Employee 3</a>")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("<a href=\"/teams/employee/id/3\">Employee 3</a>")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Go Back")));
 	}
 

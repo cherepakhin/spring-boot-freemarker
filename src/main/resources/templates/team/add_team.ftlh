@@ -45,12 +45,12 @@
 </head>
 <body>
     <h2>Создать новую команду</h2>
-    <form action="/team/add_team" method="post">
+    <form action="/teams/team/add_team" method="post">
         <label for="name">Название команды:</label>
         <input type="text" id="name" name="teamName" placeholder="Введите название" required>
 
         <input type="submit" value="Добавить команду">
     </form>
-    <p><a href="/">Назад к списку команд</a></p>
+    <p><a href="/teams/">Назад к списку команд</a></p>
 </body>
 </html>
