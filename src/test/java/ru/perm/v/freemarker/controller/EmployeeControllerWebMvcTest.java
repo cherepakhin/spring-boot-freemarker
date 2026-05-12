@@ -16,7 +16,7 @@ public class EmployeeControllerWebMvcTest {
 
     @Test
     public void testWelcomeEndpoint() throws Exception {
-        mockMvc.perform(get("/employee/{n}", 1))
+        mockMvc.perform(get("/employee/id/{n}", 1))
                 .andExpect(status().isOk())
                 .andExpect(view().name("empl/employee"))
                 .andExpect(model().attribute("name", "Иван"))
@@ -27,7 +27,7 @@ public class EmployeeControllerWebMvcTest {
 	public void getByNotExistId() throws Exception {
 		Long nonExistingId = 999L;
 
-		mockMvc.perform(get("/employee/{n}", nonExistingId))
+		mockMvc.perform(get("/employee/id/{n}", nonExistingId))
 				.andExpect(status().isOk())
 				.andExpect(view().name("empl/employee_not_found"))
 				.andExpect(model().attributeExists("n"))
